@@ -4,4 +4,4 @@
 set -euo pipefail
 out=$(realpath "$1")
 cd "$(dirname "$0")"
-exec java tools/Stage1Check.java "$out" ../data/expected-stage1.txt
+exec java src/lab3/Stage1Check.java "$out" ../data/expected-stage1.txt

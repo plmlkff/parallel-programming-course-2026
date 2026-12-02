@@ -120,7 +120,7 @@ DYX CDG 1        ← откуда, куда, в какой день вылет
 
 Рейсы в файле лежат вперемешку. Чтобы быстро находить «все рейсы из KWI после 04:16», индексы придётся построить самим.
 
-Читать файл можно готовым кодом: `student-java/src/lab3/Schedule.java` или `student-cpp/src/schedule.hpp`. Если хотите читать сами, формат такой (little-endian):
+Читать файл можно готовым кодом: `student-java/src/lab3/schedule/Schedule.java` или `student-cpp/src/schedule.hpp`. Если хотите читать сами, формат такой (little-endian):
 ```
 "FLT1"                                 4 байта
 число аэропортов, авиакомпаний, рейсов   3 × u32
@@ -226,13 +226,13 @@ student-cpp/run-mock.sh      # C++ (нужен Boost, как и для ваше�
 
 `OK` приносит список рейсов с ценами. При `ERR` можно попробовать ещё раз, если осталось время. `LIMIT` означает, что запрос отправили сверх лимита: держите не больше `kit.limit(airline)` запросов в работе на авиакомпанию, считая все поиски вместе. `TIMEOUT` означает, что ответа не дождались.
 
-Сигнатуры и детали отмены — в [клиенте Java](student-java/src/lab3/AirlineClient.java) и [клиенте C++](student-cpp/src/airline_client.hpp). В Java `future()` получает ответ на потоке, который читает ответы мока: не занимайте его долгой обработкой. В C++ запускайте `async_get` на `io_context` с одним потоком или через `strand`.
+Сигнатуры и детали отмены — в [клиенте Java](student-java/src/lab3/airline/AirlineClient.java) и [клиенте C++](student-cpp/src/airline_client.hpp). В Java `future()` получает ответ на потоке, который читает ответы мока: не занимайте его долгой обработкой. В C++ запускайте `async_get` на `io_context` с одним потоком или через `strand`.
 
 ### Что вы пишете
 
 Начните с изучения заготовки своего языка:
 
-- **Java:** [StudentAggregator.java](student-java/src/lab3/StudentAggregator.java). Стенд создаёт `Aggregator` через публичный конструктор с `Kit`. Метод `search` возвращает `CompletableFuture<Answer>`.
+- **Java:** [StudentAggregator.java](student-java/src/lab3/aggregator/StudentAggregator.java). Стенд создаёт `Aggregator` через публичный конструктор с `Kit`. Метод `search` возвращает `CompletableFuture<Answer>`.
 - **C++:** [student_aggregator.cpp](student-cpp/src/student_aggregator.cpp). Стенд создаёт `lab3::aggregator` через конструктор с `lab3::kit&`. Зарегистрируйте свой класс через `LAB3_REGISTER("имя", класс)`. Готовый ответ передайте в `done`.
 
 Стенд вызывает `search` с одного потока. Верните управление сразу, чтобы он мог запустить следующий поиск, пока этот ждёт цены.
@@ -269,8 +269,8 @@ Java:
 ```bash
 cd student-java && ./build.sh                 # компилирует kit и ваш код из src/
 # если ваши классы собраны в другом месте: CP=/путь/к/классам ./run.sh --impl my.pkg.MyAggregator ...
-./run.sh --impl lab3.StudentAggregator --rate 100
-./run.sh --impl lab3.StudentAggregator --sweep 50,100,200,300 --seconds 20 --warmup 5 --opt pool=200
+./run.sh --impl lab3.aggregator.StudentAggregator --rate 100
+./run.sh --impl lab3.aggregator.StudentAggregator --sweep 50,100,200,300 --seconds 20 --warmup 5 --opt pool=200
 ```
 C++:
 ```bash

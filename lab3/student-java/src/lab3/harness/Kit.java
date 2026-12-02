@@ -1,4 +1,7 @@
-package lab3;
+package lab3.harness;
+
+import lab3.airline.AirlineClient;
+import lab3.schedule.Schedule;
 
 import java.io.IOException;
 import java.nio.file.Files;

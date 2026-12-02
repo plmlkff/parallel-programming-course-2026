@@ -1,4 +1,4 @@
-package lab3;
+package lab3.aggregator;
 
 import java.util.ArrayList;
 import java.util.Comparator;

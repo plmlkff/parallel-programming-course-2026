@@ -1,4 +1,6 @@
-package lab3;
+package lab3.schedule;
+
+import lab3.airline.PriceKey;
 
 /** One flight from schedule.bin. Times are minutes from 2026-12-01 00:00; basePrice is the schedule price. */
 public record Flight(int id, String airline, String from, String to, int dep, int arr, int basePrice) {

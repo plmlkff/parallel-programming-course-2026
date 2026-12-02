@@ -1,3 +1,5 @@
+package lab3;
+
 import java.io.*;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -7,7 +9,7 @@ import java.util.*;
 
 /**
  * Lab 3 data generator. Deterministic by seed.
- *   java tools/Gen.java [--seed 2026] [--out ../data]   (or ./gen.sh) [--per-day 1200000] [--alpha 1.6]
+ *   java src/lab3/Gen.java [--seed 2026] [--out ../data]   (or ./gen.sh) [--per-day 1200000] [--alpha 1.6]
  * Writes schedule.bin, queries.txt, airlines.conf (formats: see README).
  */
 public class Gen {

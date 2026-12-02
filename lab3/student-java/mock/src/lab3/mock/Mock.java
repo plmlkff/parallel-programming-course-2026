@@ -1,7 +1,7 @@
-package lab3mock;
+package lab3.mock;
 
-import lab3.Pricing;
-import lab3.Schedule;
+import lab3.airline.Pricing;
+import lab3.schedule.Schedule;
 
 import java.io.*;
 import java.net.InetSocketAddress;
@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicLong;
 /**
  * Airline mock for lab 3, stage 2. One process plays all airlines.
  *
- *   java -cp out lab3mock.Mock --schedule ../data/schedule.bin --airlines ../data/airlines.conf [--port 7700]
+ *   java -cp out lab3.mock.Mock --schedule ../data/schedule.bin --airlines ../data/airlines.conf [--port 7700]
  *
  * Protocol (text lines over TCP; reqId is unique within a connection):
  *   -> PRICE reqId searchId AL FROM TO D      <- reqId OK [flightId:price ...] | reqId ERR | reqId LIMIT

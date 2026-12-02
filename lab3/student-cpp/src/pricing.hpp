@@ -1,5 +1,5 @@
 // Live price and seat availability of a flight in one search, as the airline mock reports them.
-// Integer-only, same numbers as lab3.Pricing in Java.
+// Integer-only, same numbers as lab3.airline.Pricing in Java.
 //   key     = (flightId << 32) ^ searchId
 //   price   = base * (800 + (mix(key) >> 32) % 601) / 1000
 //   noSeats = (mix(key ^ 0x5EA75EA75EA75EA7) >> 32) % 100 < 10

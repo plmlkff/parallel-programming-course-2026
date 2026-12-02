@@ -1,4 +1,12 @@
-package lab3;
+package lab3.harness;
+
+import lab3.aggregator.Aggregator;
+import lab3.aggregator.Answer;
+import lab3.aggregator.Search;
+import lab3.airline.AirlineClient;
+import lab3.airline.Pricing;
+import lab3.schedule.Flight;
+import lab3.schedule.Schedule;
 
 import java.io.*;
 import java.lang.management.ManagementFactory;
@@ -18,7 +26,7 @@ import java.util.concurrent.locks.LockSupport;
  * Stage 2 harness: starts searches at a fixed rate (open loop), measures latency from the planned start,
  * checks every answer against the airline mock and prints the metrics.
  *
- *   java -cp out lab3.Harness --impl lab3.StudentAggregator --rate 200 [--seconds 20] [--warmup 5]
+ *   java -cp out lab3.harness.Harness --impl lab3.aggregator.StudentAggregator --rate 200 [--seconds 20] [--warmup 5]
  *        [--sweep 50,100,200] [--data ../data] [--host 127.0.0.1 --port 7700] [--connections 4]
  *        [--opt key=value ...]
  */
@@ -353,7 +361,7 @@ public final class Harness {
 
     public static void main(String[] argv) throws Exception {
         Map<String, String> a = new HashMap<>(Map.of("--data", "../data", "--host", "127.0.0.1", "--port", "7700",
-                "--seconds", "20", "--warmup", "5", "--connections", "8", "--impl", "lab3.StudentAggregator"));
+                "--seconds", "20", "--warmup", "5", "--connections", "8", "--impl", "lab3.aggregator.StudentAggregator"));
         List<String> opts = new ArrayList<>();
         for (int i = 0; i < argv.length; i++) {
             String k = argv[i];
