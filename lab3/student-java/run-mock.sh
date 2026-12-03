@@ -4,9 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 OUT=mock/out
-SRC="$(find mock/src -name '*.java') src/lab3/Pricing.java src/lab3/Schedule.java src/lab3/Flight.java src/lab3/PriceKey.java"
+SRC="$(find mock/src -name '*.java') src/lab3/airline/Pricing.java src/lab3/schedule/Schedule.java src/lab3/schedule/Flight.java src/lab3/airline/PriceKey.java"
 if [ ! -d $OUT ] || [ -n "$(find $SRC -newer $OUT 2>/dev/null)" ]; then
   rm -rf $OUT && mkdir -p $OUT
   javac --release 21 -d $OUT $SRC
 fi
-exec java -Xmx3g -cp $OUT lab3mock.Mock --schedule ../data/schedule.bin --airlines ../data/airlines.conf "$@"
+exec java -Xmx3g -cp $OUT lab3.mock.Mock --schedule ../data/schedule.bin --airlines ../data/airlines.conf "$@"

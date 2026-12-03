@@ -1,4 +1,4 @@
-package lab3;
+package lab3.schedule;
 
 import java.io.IOException;
 import java.nio.ByteOrder;

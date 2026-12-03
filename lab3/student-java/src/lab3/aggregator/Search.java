@@ -1,4 +1,6 @@
-package lab3;
+package lab3.aggregator;
+
+import lab3.schedule.Flight;
 
 import java.time.Duration;
 import java.util.List;

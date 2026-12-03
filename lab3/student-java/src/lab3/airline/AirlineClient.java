@@ -1,4 +1,4 @@
-package lab3;
+package lab3.airline;
 
 import java.io.*;
 import java.net.InetSocketAddress;

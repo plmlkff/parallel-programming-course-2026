@@ -1,4 +1,4 @@
-package lab3;
+package lab3.airline;
 
 /**
  * Live price and seat availability of a flight in one search, as the airline mock reports them.

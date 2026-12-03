@@ -1,4 +1,6 @@
-package lab3;
+package lab3.aggregator;
+
+import lab3.harness.Kit;
 
 import java.util.concurrent.CompletableFuture;
 

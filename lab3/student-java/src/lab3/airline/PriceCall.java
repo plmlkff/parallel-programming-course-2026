@@ -1,4 +1,4 @@
-package lab3;
+package lab3.airline;
 
 import java.util.concurrent.CompletableFuture;
 
